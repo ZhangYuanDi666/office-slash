@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#241936">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="description" content="在下班前切掉烂活，保住升职加薪，再送老板飞一程。">
+  <title>老板，你也飞一个！</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="src/style.css">
+  <script defer src="src/items.js"></script>
+  <script defer src="src/engine.js"></script>
+  <script defer src="src/web.js"></script>
+</head>
+<body>
+  <main class="phone" id="stage" aria-label="老板，你也飞一个">
+    <canvas id="arena" aria-label="划动切掉烂活，留住福利"></canvas>
+    <div class="ready" id="ready">
+      <header class="menu-top">
+        <div class="brand">
+          <img src="assets/mark.svg" alt="" width="29" height="29">
+          <span>准点街机</span>
+        </div>
+        <button id="sound" class="sound" type="button" aria-pressed="false" aria-label="开启声音">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Zm12 1 4 4m0-4-4 4"/></svg><span>声音关闭</span>
+        </button>
+      </header>
+      <div class="title-card">
+        <p class="clock">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2"/></svg>
+          17:59 <span>·</span> 下班倒计时
+        </p>
+        <h1 class="game-title"><span>老板，</span><strong>你也飞一个<span>！</span></strong></h1>
+      </div>
+      <div class="hero" aria-hidden="true">
+        <div class="speed-ring"></div>
+        <div class="hero-halo"></div>
+        <img class="hero-boss" src="assets/boss.png" alt="">
+        <div class="speech">这摞下班前改完<span>！</span></div>
+        <canvas class="hero-prop hero-meeting" data-item="meeting"></canvas>
+        <canvas class="hero-prop hero-raise" data-item="raise"></canvas>
+        <canvas class="hero-prop hero-bonus" data-item="bonus"></canvas>
+      </div>
+      <div class="ready-actions">
+        <p class="pitch">划掉烂活，<strong>绿星福利落下 +100</strong></p>
+        <button id="play" class="play" type="button">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 9 6-9 6V4Z"/></svg>
+          开始下班 <small>35 秒</small>
+        </button>
+        <button id="endless" class="play endless" type="button">无限加班 <small>不限时</small></button>
+        <div class="menu-footer">
+          <button type="button" class="text-button" id="open-guide" aria-haspopup="dialog">玩法与图鉴</button>
+          <span>最佳 <strong id="best">0</strong></span>
+        </div>
+      </div>
+    </div>
+    <button id="stop-endless" class="stop-endless" type="button" hidden>结束结算</button>
+    <p class="sr-only" id="stage-status" aria-live="polite">准备下班</p>
+    <div class="result" id="result" hidden>
+      <div class="result-card">
+        <p id="result-time" class="result-time">18:00</p>
+        <h2 id="result-title">准点下班！</h2>
+        <p id="result-line"></p>
+        <ul id="result-perks" class="result-perks" aria-label="到账福利" hidden></ul>
+        <div class="result-score"><span>本局得分</span><strong id="result-score">0</strong><span>最佳 <b id="result-best">0</b></span></div>
+        <button id="replay" class="play" type="button">再来一局 <span aria-hidden="true">↻</span></button>
+        <button id="home" class="text-button" type="button">返回首页</button>
+      </div>
+    </div>
+    <dialog id="guide" class="guide" aria-labelledby="guide-title">
+      <div class="guide-head">
+        <h2 id="guide-title">玩法与图鉴</h2>
+        <form method="dialog"><button class="guide-close" type="submit" aria-label="关闭图鉴">×</button></form>
+      </div>
+      <ul class="rules">
+        <li><strong>烂活</strong> 用手指划开，加急公文包要划两刀。</li>
+        <li><strong>福利</strong> 带绿星的物件完整落下，每件 +100。</li>
+        <li><strong>老板</strong> 先划开他怀里的急件，再连划老板。</li>
+      </ul>
+      <div class="catalog-options" aria-label="物件类型">
+        <button type="button" id="show-work" aria-pressed="false">老板派活</button>
+        <button type="button" id="show-perks" aria-pressed="true">员工福利</button>
+      </div>
+      <ul id="catalog-items" class="catalog-items"></ul>
+    </dialog>
+  </main>
+</body>
+</html>
